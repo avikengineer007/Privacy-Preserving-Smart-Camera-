@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+certs/*.key
+certs/*.crt
+models/*.onnx
+models/*.tflite
+.venv/
+venv/

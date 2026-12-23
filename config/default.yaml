@@ -1,0 +1,35 @@
+capture:
+  source: 0                  # 0 for default webcam, or path to test video
+  width: 640
+  height: 480
+  fps: 30
+
+detection:
+  backend: "onnx"            # "onnx" or "haar_fallback"
+  model_path: "models/face_detection_yunet_2023mar.onnx"
+  confidence_threshold: 0.55
+  uncertain_threshold: 0.30  # detections between uncertain and confidence trigger fail-closed
+  timeout_ms: 250.0
+  min_brightness: 15.0       # mean luma below this triggers low-light fail-closed
+
+tracking:
+  max_age_frames: 8          # hold mask briefly after lost detection
+  iou_threshold: 0.3
+
+masking:
+  mode: "solid"              # "solid" (default, secure) | "blur" (demo-only, weaker) | "pixelate" (demo-only, weaker)
+  safety_margin: 0.20        # 20% expansion on each side of bounding box
+  solid_color: [0, 0, 0]     # BGR black
+
+streaming:
+  host: "127.0.0.1"
+  port: 8443
+  ca_cert: "certs/ca.crt"
+  server_cert: "certs/server.crt"
+  server_key: "certs/server.key"
+  client_cert: "certs/client.crt"
+  client_key: "certs/client.key"
+
+dashboard:
+  host: "127.0.0.1"
+  port: 8080
